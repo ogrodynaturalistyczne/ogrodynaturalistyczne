@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#b7ddf2">
+
+<title>Inwentaryzacje dendrologiczne Poznań | Ogrody Naturalistyczne</title>
+
+<meta name="description" content="Wykonujemy inwentaryzacje dendrologiczne w Poznaniu i okolicach. Pomiary obwodów pni, wysokości i koron drzew, identyfikacja gatunków oraz dokumentacja Excel.">
+
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://ogrodynaturalistyczne.com/inwentaryzacje-dendrologiczne/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="Inwentaryzacje dendrologiczne Poznań | Ogrody Naturalistyczne">
+<meta property="og:description" content="Pomiary drzew i krzewów, identyfikacja gatunków oraz opracowanie dokumentacji dendrologicznej. Poznań i okolice.">
+<meta property="og:url" content="https://ogrodynaturalistyczne.com/inwentaryzacje-dendrologiczne/">
+
+<style>
+:root {
+  --blue: #b7ddf2;
+  --blue-light: #eaf5fb;
+  --navy: #263746;
+  --paper: #fbfcfd;
+  --muted: #637583;
+}
+* { box-sizing: border-box; }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 20px;
+}
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--navy);
+  background: var(--paper);
+  line-height: 1.75;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+.container {
+  width: min(1120px, 90%);
+  margin: auto;
+}
+header {
+  background: rgba(251,252,253,.97);
+  border-bottom: 1px solid #e5edf2;
+}
+nav {
+  min-height: 82px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.logo {
+  font-size: 17px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+.logo span {
+  display: block;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: 400;
+}
+.navlinks {
+  display: flex;
+  gap: 22px;
+  font-size: 14px;
+}
+.navlinks a:hover { color: #5688a6; }
+
+.button {
+  display: inline-block;
+  padding: 13px 22px;
+  border-radius: 5px;
+  background: var(--blue);
+  color: var(--navy);
+  font-weight: 700;
+  border: 1px solid transparent;
+  transition: .2s;
+}
+.button:hover { background: #a3d0eb; }
+.button-outline {
+  background: transparent;
+  border-color: #9db4c3;
+}
+.hero {
+  padding: 105px 0;
+  background:
+    linear-gradient(110deg, #eaf5fb 0%, #fbfcfd 75%);
+}
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 3px;
+  font-size: 12px;
+  font-weight: 700;
+  color: #6b9bb8;
+}
+h1 {
+  font-size: clamp(38px, 5.5vw, 65px);
+  line-height: 1.1;
+  letter-spacing: -1.8px;
+  max-width: 850px;
+  margin: 18px 0;
+}
+.hero p {
+  max-width: 720px;
+  font-size: 18px;
+  color: var(--muted);
+  margin-bottom: 28px;
+}
+section { padding: 75px 0; }
+.section-heading {
+  max-width: 750px;
+  margin-bottom: 35px;
+}
+h2 {
+  font-size: clamp(29px, 4vw, 42px);
+  line-height: 1.2;
+  margin: 10px 0 18px;
+  letter-spacing: -.8px;
+}
+h3 {
+  font-size: 21px;
+  margin-top: 0;
+}
+.intro {
+  font-size: 17px;
+  color: var(--muted);
+}
+.columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 55px;
+  align-items: start;
+}
+.points {
+  padding: 0;
+  list-style: none;
+}
+.points li {
+  padding: 9px 0;
+  border-bottom: 1px solid #e7eef2;
+}
+.points li::before {
+  content: "✦";
+  color: #6898b4;
+  margin-right: 12px;
+}
+.panel {
+  background: var(--blue-light);
+  padding: 32px;
+  border-radius: 8px;
+}
+.audience {
+  background: white;
+}
+.audience-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+}
+.audience-item {
+  padding: 24px;
+  background: var(--paper);
+  border: 1px solid #e4edf2;
+  border-radius: 7px;
+}
+.audience-item h3 {
+  margin-bottom: 7px;
+}
+.audience-item p {
+  color: var(--muted);
+  margin-bottom: 0;
+  font-size: 15px;
+}
+.process {
+  background: var(--blue-light);
+}
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.process-item {
+  background: white;
+  padding: 27px;
+  border-radius: 8px;
+}
+.process-number {
+  color: #6b9bb8;
+  font-size: 13px;
+  letter-spacing: 2px;
+  font-weight: bold;
+}
+.process-item h3 { margin: 12px 0; }
+.process-item p {
+  color: var(--muted);
+  font-size: 15px;
+}
+.contact {
+  background: #263746;
+  color: white;
+}
+.contact p { color: #d4e0e8; }
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.contact .eyebrow { color: var(--blue); }
+.contact .button { margin-top: 12px; }
+.back {
+  display: inline-block;
+  margin-bottom: 25px;
+  color: #5688a6;
+  font-size: 14px;
+}
+footer {
+  padding: 25px 0;
+  background: #1c2a35;
+  color: #d4e0e8;
+  font-size: 13px;
+}
+footer .container {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+@media (max-width: 850px) {
+  nav {
+    padding: 17px 0;
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .navlinks {
+    flex-wrap: wrap;
+    gap: 12px 18px;
+  }
+  nav > .button { display: none; }
+  .columns, .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  .process-grid { grid-template-columns: 1fr; }
+  section { padding: 60px 0; }
+  .hero { padding: 75px 0; }
+}
+@media (max-width: 520px) {
+  .audience-grid { grid-template-columns: 1fr; }
+  .panel { padding: 23px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav class="container">
+    <a class="logo" href="/">
+      OGRODY NATURALISTYCZNE
+      <span>PROJEKTOWANIE · REALIZACJA</span>
+    </a>
+
+    <div class="navlinks">
+      <a href="/">Strona główna</a>
+      <a href="/#oferta">Oferta</a>
+      <a href="/#kontakt">Kontakt</a>
+    </div>
+
+    <a class="button" href="#kontakt">Zapytaj o wycenę</a>
+  </nav>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">Poznań i okolice</div>
+    <h1>Inwentaryzacje dendrologiczne drzew i krzewów</h1>
+    <p>
+      Wykonujemy pomiary terenowe oraz opracowujemy
+      dokumentację dendrologiczną na potrzeby projektów,
+      inwestycji i zagospodarowania terenów zieleni.
+    </p>
+    <a class="button" href="#kontakt">Zapytaj o wycenę</a>
+    <a class="button button-outline" href="#zakres">Poznaj zakres usług</a>
+  </div>
+</section>
+
+<section id="zakres">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Zakres usług</div>
+      <h2>Dokładne pomiary i uporządkowana dokumentacja.</h2>
+      <p class="intro">
+        Każda inwentaryzacja jest dostosowana do charakteru
+        terenu oraz wymagań konkretnego opracowania.
+        Zakres prac obejmuje identyfikację roślinności,
+        pomiary dendrometryczne i przygotowanie zestawień.
+      </p>
+    </div>
+
+    <div class="columns">
+      <div>
+        <h3>Inwentaryzacja drzew i krzewów</h3>
+        <ul class="points">
+          <li>Identyfikacja gatunków i rodzajów drzew oraz krzewów</li>
+          <li>Pomiar obwodów pni na wymaganych wysokościach</li>
+          <li>Pomiar zasięgu koron w czterech kierunkach świata</li>
+          <li>Określanie wysokości drzew</li>
+          <li>Weryfikacja lokalizacji drzew na mapach</li>
+          <li>Przygotowanie zestawień inwentaryzacyjnych</li>
+        </ul>
+      </div>
+
+      <div class="panel">
+        <h3>Opracowanie dokumentacji</h3>
+        <p>
+          Wyniki pomiarów opracowujemy w formie czytelnych
+          zestawień elektronicznych, w tym arkuszy Excel.
+          Zakres i układ dokumentacji dostosowujemy
+          do potrzeb zamawiającego.
+        </p>
+        <p>
+          Możliwa jest również aktualizacja istniejących
+          inwentaryzacji oraz weryfikacja danych
+          w terenie.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="audience">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Dla kogo pracujemy?</div>
+      <h2>Wsparcie przy planowaniu i realizacji inwestycji.</h2>
+      <p class="intro">
+        Inwentaryzacje dendrologiczne wykonujemy dla różnych
+        podmiotów, które potrzebują rzetelnych danych
+        o istniejącej roślinności.
+      </p>
+    </div>
+
+    <div class="audience-grid">
+      <article class="audience-item">
+        <h3>Biura projektowe i architekci</h3>
+        <p>Dane o istniejącej zieleni na potrzeby opracowań projektowych.</p>
+      </article>
+
+      <article class="audience-item">
+        <h3>Inwestorzy i deweloperzy</h3>
+        <p>Inwentaryzacje roślinności na terenach planowanych inwestycji.</p>
+      </article>
+
+      <article class="audience-item">
+        <h3>Firmy budowlane</h3>
+        <p>Dokumentacja drzew i krzewów na obszarach objętych pracami.</p>
+      </article>
+
+      <article class="audience-item">
+        <h3>Jednostki samorządowe</h3>
+        <p>Zestawienia i pomiary drzew na terenach publicznych.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="process">
+  <div class="container">
+    <div class="section-heading">
+      <div class="eyebrow">Współpraca</div>
+      <h2>Jak przebiega realizacja?</h2>
+    </div>
+
+    <div class="process-grid">
+      <article class="process-item">
+        <div class="process-number">01 / USTALENIA</div>
+        <h3>Określenie zakresu</h3>
+        <p>
+          Ustalamy lokalizację, liczbę drzew,
+          wymagane pomiary i oczekiwany format dokumentacji.
+        </p>
+      </article>
+
+      <article class="process-item">
+        <div class="process-number">02 / TEREN</div>
+        <h3>Pomiary terenowe</h3>
+        <p>
+          Przeprowadzamy identyfikację gatunków
+          i wykonujemy uzgodnione pomiary dendrometryczne.
+        </p>
+      </article>
+
+      <article class="process-item">
+        <div class="process-number">03 / OPRACOWANIE</div>
+        <h3>Przekazanie dokumentacji</h3>
+        <p>
+          Porządkujemy zebrane dane i przygotowujemy
+          zestawienie w uzgodnionej formie elektronicznej.
+        </p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="container columns">
+    <div>
+      <div class="eyebrow">Obszar działania</div>
+      <h2>Inwentaryzacje dendrologiczne – Poznań i okolice.</h2>
+      <p class="intro">
+        Realizujemy zlecenia na terenie Poznania
+        i okolicznych miejscowości. Zakres dojazdu
+        oraz możliwość realizacji większych zleceń
+        ustalamy indywidualnie.
+      </p>
+    </div>
+
+    <div>
+      <h3>Indywidualna wycena</h3>
+      <p class="intro">
+        Koszt inwentaryzacji zależy między innymi od
+        liczby drzew, lokalizacji, zakresu pomiarów,
+        warunków terenowych oraz wymagań dotyczących
+        dokumentacji.
+      </p>
+      <p class="intro">
+        Skontaktuj się i opisz planowane opracowanie.
+        Przygotujemy wycenę dopasowaną do zakresu prac.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="kontakt">
+  <div class="container contact-grid">
+    <div>
+      <div class="eyebrow">Kontakt</div>
+      <h2>Potrzebujesz inwentaryzacji dendrologicznej?</h2>
+      <p>
+        Prześlij informacje o lokalizacji i planowanym
+        zakresie prac. Wrócimy z odpowiedzią i propozycją wyceny.
+      </p>
+    </div>
+
+    <div>
+      <p><strong>Obszar działania</strong><br>Poznań i okolice</p>
+      <p><strong>E-mail</strong><br>
+        ogrodynaturalistyczne@gmail.com
+      </p>
+      <p><strong>Telefon</strong><br>668523548</p>
+
+      <a class="button"
+         href="mailto:ogrodynaturalistyczne@gmail.com?subject=Zapytanie%20-%20inwentaryzacja%20dendrologiczna">
+        Zapytaj o wycenę
+      </a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <span>© <span id="year"></span> Ogrody Naturalistyczne</span>
+    <span>Inwentaryzacje dendrologiczne | Poznań i okolice</span>
+  </div>
+</footer>
+
+<script>
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+</script>
+
+</body>
+</html>
